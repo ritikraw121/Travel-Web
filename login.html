@@ -349,7 +349,7 @@ form2.addEventListener("submit", function(event) {
       flag = true;
       if (email1.value === "admin@admin.com" && passwordLogin.value === "admin") {
         displayMessage('Admin Login Successfull','success');  
-        localStorage.setItem('userId', login_data[i].id);
+        localStorage.setItem("userId", user.id);
           console.log('Admin logged In');
           setTimeout(()=>{
               window.location.href="admin.html";
