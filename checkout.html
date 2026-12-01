@@ -336,23 +336,32 @@ function displayCart(cart){
         })
 }
 
-function getTotal(){
-    totalValue=0;
-    cartItems.forEach((item)=>{
-        // console.log(item.basePrice);
-        if(item.tier=='Basic'){
-            totalValue+=+item.basePrice;
-        }else if(item.tier=='Premium'){
-            totalValue+=+item.basePrice*2;
-        }else if(item.tier=='Luxury'){
-            totalValue+=+item.basePrice*3;
+
+function getTotal() {
+    let totalValue = 0;
+
+    cartItems.forEach((item) => {
+        let multiplier = 1;
+
+        if (item.tier === "Premium") {
+            multiplier = 2;
+        } else if (item.tier === "Luxury") {
+            multiplier = 3;
         }
-        totalValue=totalValue*(+item.numOfDays);
-        totalValue=totalValue*(+item.numOfPeople);
-        // console.log(totalValue);
-        console.log(totalValue);
-    })
-    total.innerText=totalValue;
+
+        let price =
+            Number(item.basePrice) *
+            multiplier *
+            Number(item.numOfDays) *
+            Number(item.numOfPeople);
+
+        totalValue += price;
+    });
+
+    total.innerText = "₹" +
+        totalValue.toLocaleString("en-IN");
+
+    return totalValue;
 }
 
 
